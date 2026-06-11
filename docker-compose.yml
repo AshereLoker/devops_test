@@ -1,0 +1,20 @@
+services:
+  backend: 
+    build: ./backend
+    container_name: welcome-server
+    networks:
+      - all-apps-network
+  
+  nginx:
+    build: ./nginx
+    container_name: nginx
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - all-apps-network
+  
+networks:
+  all-apps-network:
+    driver: bridge
